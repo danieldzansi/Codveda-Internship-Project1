@@ -272,6 +272,7 @@ form#product-form {
   gap: 1rem;
   margin-bottom: 2.5rem;
   margin-top: 2rem;
+  flex-wrap: wrap;
 }
 
 form#product-form input {
@@ -284,6 +285,8 @@ form#product-form input {
   color: #1e293b;
   min-width: 160px;
   transition: border-color 0.3s, box-shadow 0.3s;
+  flex: 1 1 160px;
+  max-width: 100%;
 }
 
 form#product-form input:focus {
@@ -309,6 +312,8 @@ form#product-form button {
   letter-spacing: 0.025em;
   box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
   transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+  flex: 1 1 120px;
+  max-width: 100%;
 }
 
 form#product-form button:hover {
@@ -503,13 +508,23 @@ form#product-form button:hover {
   .quick-stats { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
   .stat-card { padding: 1.5rem; }
   .stat-number { font-size: 2.5rem; }
-  form#student-form { grid-template-columns: 1fr; gap: 0.75rem; }
-  form#student-form input { padding: 1rem; }
+  form#product-form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  form#product-form input,
+  form#product-form button {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
   #search-section input { min-width: auto; width: 100%; margin-right: 0; margin-bottom: 0.75rem; }
   #search-section button { width: 100%; }
-  .students-table { font-size: 0.9rem; }
-  .students-table th, .students-table td { padding: 0.75rem; white-space: nowrap; }
-  .students-table button { padding: 0.6rem 1.2rem; font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .products-table { font-size: 0.9rem; }
+  .products-table th, .products-table td { padding: 0.75rem; white-space: nowrap; }
+  .products-table button { padding: 0.6rem 1.2rem; font-size: 0.85rem; margin-bottom: 0.5rem; }
 }
 
 /* Extra small screens */
