@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "node crud api",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
