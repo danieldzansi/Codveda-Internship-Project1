@@ -1,5 +1,5 @@
 const mongoose=require('mongoose')
-
+// Moved to backend/models/product.model.js
 
 const ProductSchema =mongoose.Schema(
     {

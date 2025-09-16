@@ -1,5 +1,7 @@
 const express =require('express')
 const app =express();
+const cors = require('cors');
+app.use(cors());
 const mongoose = require('mongoose');
 const Product=require ('./models/product.model')
 app.use(express.json());
@@ -69,3 +71,4 @@ mongoose.connect("mongodb+srv://danieldzansi96_db_user:WfzXaD13ozl2e3bj@crud-bac
 .catch (()=>{
    console.log("failed to connect")
 })
+// Moved to backend/index.js

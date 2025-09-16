@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Product Dashboard</title>
+	<link rel="stylesheet" href="index.css">
+</head>
+<body>
+	<nav class="navbar">
+	<div class="nav-title">Product Dashboard</div>
+		<ul class="nav-links">
+			<li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+			<li><a href="#" onclick="showSection('products')">Products</a></li>
+		</ul>
+	</nav>
+	<main>
+		<section class="card" id="dashboard-section">
+			<h2>Product Management System</h2>
+			<div class="welcome-message">
+				<p>Welcome to your product management dashboard</p>
+				<p>Efficiently manage products, track inventory, and maintain organized product data.</p>
+			</div>
+			<div class="dashboard-actions">
+				<button onclick="showSection('add')">Add Product</button>
+				<button onclick="showSection('products')">View Products</button>
+				<button onclick="showSection('search')">Search Product</button>
+			</div>
+			<div class="quick-stats">
+				<div class="stat-card">
+					<span class="stat-number" id="total-products">-</span>
+					<span class="stat-label">Total Products</span>
+				</div>
+			</div>
+		</section>
+
+		<section class="card" id="add-section" style="display:none;">
+			<h3>Add Product</h3>
+			<form id="product-form">
+				<input type="text" id="name" placeholder="Product Name" required>
+				<input type="number" id="price" placeholder="Price" required>
+				<input type="number" id="quantity" placeholder="Quantity" required>
+				<input type="text" id="image" placeholder="Image URL">
+				<button type="submit">Add Product</button>
+			</form>
+		</section>
+
+		<section class="card" id="search-section" style="display:none;">
+			<h3>Search Product</h3>
+			<input type="text" id="searchId" placeholder="Enter Product ID">
+			<button onclick="searchProduct()">Search</button>
+			<div class="table-wrap">
+			<table class="products-table" id="search-table">
+				<thead>
+					<tr>
+						<th>Name</th>
+						<th>Price</th>
+						<th>Quantity</th>
+						<th>Image</th>
+						<th>ID</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+			</div>
+		</section>
+
+		<section class="card" id="products-section" style="display:none;">
+			<h3>All Products</h3>
+			<div class="table-wrap">
+			<table class="products-table" id="products-table">
+				<thead>
+					<tr>
+						<th>Name</th>
+						<th>Price</th>
+						<th>Quantity</th>
+						<th>Image</th>
+						<th>ID</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+			</div>
+		</section>
+	</main>
+	
+	<!-- Product management uses built-in form, no dynamic load needed -->
+	<script src="index.js"></script>
+</body>
+<footer class="site-footer">
+	<p>© <span id="year"></span> Developed by Group 106</p>
+	<script>
+		document.getElementById('year').textContent = new Date().getFullYear();
+	</script>
+</footer>
+</html>
