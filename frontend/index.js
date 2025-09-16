@@ -1,6 +1,6 @@
 // index.js (frontend)
 // Base API URL (adjust if deployed)
-const API_BASE = "http://localhost:3000/api/products";
+const API_BASE = "https://codveda-internship-project1.onrender.com/api/products";
 
 // Switch sections
 window.showSection = function(section) {
