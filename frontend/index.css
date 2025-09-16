@@ -1,3 +1,35 @@
+/* Mobile Table Responsiveness */
+@media (max-width: 700px) {
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .products-table {
+    min-width: 500px;
+    font-size: 0.85rem;
+  }
+  .products-table th,
+  .products-table td {
+    padding: 0.5rem 0.3rem;
+    font-size: 0.85rem;
+  }
+  .products-table th:last-child,
+  .products-table td:last-child {
+    min-width: 140px;
+    width: 140px;
+    gap: 0.25rem;
+  }
+  .products-table td:nth-child(4) {
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.75rem;
+  }
+  .products-table button {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
 /* Reset and Base Styles */
 * {
   margin: 0;
@@ -346,7 +378,7 @@ form#product-form button:hover {
   transform: translateY(-2px);
 }
 
-#search-section button {
+#search-section > button {
   background: linear-gradient(135deg, #6366f1, #4f46e5);
   color: white;
   border: none;
@@ -360,7 +392,7 @@ form#product-form button:hover {
   box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
 }
 
-#search-section button:hover {
+#search-section > button:hover {
   transform: translateY(-3px);
   box-shadow: 0 20px 25px rgba(99, 102, 241, 0.3);
   background: linear-gradient(135deg, #4f46e5, #4338ca);
@@ -416,15 +448,48 @@ form#product-form button:hover {
 
 .products-table td:nth-child(4) {
   max-width: 120px;
-  word-break: break-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: #64748b;
   font-size: 0.95rem;
 }
+@media (max-width: 700px) {
+  .products-table td:nth-child(4) {
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+  .products-table th:last-child,
+  .products-table td:last-child {
+    min-width: 90px;
+    width: 90px;
+    gap: 0.2rem;
+    flex-shrink: 0;
+  }
+}
 .products-table td:nth-child(5) {
   max-width: 120px;
-  word-break: break-all;
+  word-break: normal;
+  white-space: nowrap;
   color: #94a3b8;
   font-size: 0.9rem;
+  min-width: 220px;
+  width: 220px;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-left: 0;
+}
+
+/* Keep Actions header aligned like others (left) */
+.products-table th:nth-child(5) {
+  text-align: left;
+  padding-right: 0;
 }
 
 /* Table Buttons - Product Actions */
@@ -439,6 +504,7 @@ form#product-form button:hover {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   letter-spacing: 0.025em;
   font-family: 'Inter', sans-serif;
+  white-space: nowrap;
 }
 
 .btn-update {

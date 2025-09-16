@@ -52,7 +52,7 @@ function renderTable(products, selector) {
     row.innerHTML = `
       <td>${escapeHtml(p.name)}</td>
       <td>${escapeHtml(p.price ? p.price.toString() : '')}</td>
-      <td>${escapeHtml(p.description || '')}</td>
+      <td>${escapeHtml(p.quantity ? p.quantity.toString() : '')}</td>
       <td>${escapeHtml(p._id)}</td>
       <td>
         <button onclick="updateProduct('${p._id}')" class="btn-update">Update</button>
